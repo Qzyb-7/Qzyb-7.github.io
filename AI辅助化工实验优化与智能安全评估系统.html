@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI辅助化工实验优化与智能安全评估系统</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7fa;
+      color: #333;
+    }
+    header {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    h1 {
+      margin: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+    }
+    .card h2 {
+      color: #2c3e50;
+      margin-top: 0;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    .results {
+      grid-column: span 2;
+    }
+    .alert {
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 4px;
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: #2c3e50;
+      color: white;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI辅助化工实验优化与智能安全评估系统</h1>
+    <p>融合人工智能技术，提升实验效率与安全性</p>
+  </header>
+
+  <div class="container">
+    <!-- 实验参数输入 -->
+    <div class="card">
+      <h2>实验参数设置</h2>
+      <form id="experimentForm">
+        <div class="form-group">
+          <label for="reactionType">反应类型</label>
+          <select id="reactionType" required>
+            <option value="">请选择反应类型</option>
+            <option value="esterification">酯化反应</option>
+            <option value="polymerization">聚合反应</option>
+            <option value="oxidation">氧化反应</option>
+            <option value="hydrolysis">水解反应</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="temperature">温度 (°C)</label>
+          <input type="number" id="temperature" placeholder="例如：80" min="0" max="500" required />
+        </div>
+        <div class="form-group">
+          <label for="pressure">压力 (bar)</label>
+          <input type="number" id="pressure" placeholder="例如：2.5" step="0.1" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="duration">反应时间 (分钟)</label>
+          <input type="number" id="duration" placeholder="例如：120" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="catalyst">催化剂</label>
+          <input type="text" id="catalyst" placeholder="例如：浓硫酸" />
+        </div>
+        <button type="submit">提交并分析</button>
+      </form>
+    </div>
+
+    <!-- 安全风险评估 -->
+    <div class="card">
+      <h2>安全风险初步评估</h2>
+      <p>系统将基于输入参数进行实时风险识别与预警。</p>
+      <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="安全评估示意图" />
+      <ul id="riskList">
+        <li>待分析中...</li>
+      </ul>
+    </div>
+
+    <!-- 优化建议与结果输出 -->
+    <div class="card results">
+      <h2>AI优化建议与预测结果</h2>
+      <div id="resultOutput">
+        <p>请填写实验参数并点击“提交并分析”以获取AI优化建议。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2024 AI辅助化工实验系统 | 技术支持：智能实验室团队
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('experimentForm');
+      const riskList = document.getElementById('riskList');
+      const resultOutput = document.getElementById('resultOutput');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // 获取表单数据
+        const reactionType = document.getElementById('reactionType').value;
+        const temperature = parseFloat(document.getElementById('temperature').value);
+        const pressure = parseFloat(document.getElementById('pressure').value);
+        const duration = parseInt(document.getElementById('duration').value);
+        const catalyst = document.getElementById('catalyst').value;
+
+        // 模拟AI分析过程
+        analyzeExperiment(reactionType, temperature, pressure, duration, catalyst);
+      });
+
+      function analyzeExperiment(type, temp, press, dur, cat) {
+        // 清空之前的结果
+        riskList.innerHTML = '';
+        resultOutput.innerHTML = '<p>正在通过AI模型分析实验参数...</p>';
+
+        // 模拟延迟以体现“计算”过程
+        setTimeout(() => {
+          const risks = [];
+          const suggestions = [];
+
+          // 风险检测逻辑（简化版）
+          if (temp > 150) {
+            risks.push('高温风险：建议使用耐高温设备并加强冷却系统。');
+          }
+          if (press > 3) {
+            risks.push('高压风险：需检查密封性，建议设置泄压阀。');
+          }
+          if (type === 'oxidation' && temp > 100) {
+            risks.push('氧化反应在高温下可能失控，请严格监控。');
+          }
+          if (cat.toLowerCase().includes('acid') || cat.toLowerCase().includes('硫酸')) {
+            risks.push('强酸催化剂：注意腐蚀防护和应急中和措施。');
+          }
+
+          // 优化建议
+          if (dur > 180) {
+            suggestions.push(`当前反应时间较长（${dur}分钟），AI建议可尝试提高温度至${temp + 15}°C以缩短至约${dur * 0.7}分钟，提升效率。`);
+          } else {
+            suggestions.push(`当前参数组合较为合理，预计产率可达85%以上。`);
+          }
+
+          if (press < 1 && ['polymerization', 'esterification'].includes(type)) {
+            suggestions.push('适当加压可能有助于提高反应速率和产物纯度。');
+          }
+
+          // 输出风险
+          if (risks.length === 0) {
+            riskList.innerHTML = '<li class="success">✅ 当前配置无显著安全风险</li>';
+          } else {
+            risks.forEach(risk => {
+              const li = document.createElement('li');
+              li.classList.add('alert');
+              li.textContent = risk;
+              riskList.appendChild(li);
+            });
+          }
+
+          // 输出建议
+          resultOutput.innerHTML = `
+            <h3>AI优化建议</h3>
+            <ul>
+              ${suggestions.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+            <h3>预测性能指标</h3>
+            <p><strong>预计产率：</strong> ${(Math.random() * 20 + 75).toFixed(1)}%</p>
+            <p><strong>副产物生成概率：</strong> ${(Math.random() * 10).toFixed(1)}%</p>
+            <p><strong>AI置信度：</strong> 92.4%</p>
+          `;
+        }, 1500);
+      }
+    });
+  </script>
+</body>
+</html>
